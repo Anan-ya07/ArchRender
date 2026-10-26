@@ -25,6 +25,7 @@ interface DesignItem {
     sharedBy?: string | null;
     sharedAt?: string | null;
     isPublic?: boolean;
+    model3dUrl?: string | null;
 }
 
 interface DesignConfig {
@@ -125,3 +126,19 @@ interface Generate3DViewParams {
     sourceImage: string;
     projectId?: string | null;
 }
+
+interface MeshyTaskResponse {
+    taskId?: string;
+    error?: string;
+    status?: string;
+}
+
+interface MeshyStatusResult {
+    id: string;
+    status: "PENDING" | "IN_PROGRESS" | "SUCCEEDED" | "FAILED" | "EXPIRED";
+    progress: number;
+    modelUrl?: string;
+    thumbnailUrl?: string;
+    error?: string;
+}
+

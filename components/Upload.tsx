@@ -4,7 +4,7 @@ import {CheckCircle2, ImageIcon, UploadIcon} from "lucide-react";
 import {PROGRESS_INCREMENT, REDIRECT_DELAY_MS, PROGRESS_INTERVAL_MS} from "../lib/constants";
 
 interface UploadProps {
-    onComplete?: (base64Data: string) => void;
+    onComplete?: (base64Data: string, fileName?: string) => void;
 }
 
 const Upload = ({ onComplete }: UploadProps) => {
@@ -32,6 +32,12 @@ const Upload = ({ onComplete }: UploadProps) => {
     const processFile = useCallback((file: File) => {
         if (!isSignedIn) return;
 
+        const MAX_FILE_SIZE = 20 * 1024 * 1024; // 20 MB limit
+        if (file.size > MAX_FILE_SIZE) {
+            alert("File size exceeds the 20 MB limit.");
+            return;
+        }
+
         setFile(file);
         setProgress(0);
 
@@ -52,7 +58,8 @@ const Upload = ({ onComplete }: UploadProps) => {
                             intervalRef.current = null;
                         }
                         timeoutRef.current = setTimeout(() => {
-                            onComplete?.(base64Data);
+                            const cleanName = file.name ? file.name.replace(/\.[^/.]+$/, "") : undefined;
+                            onComplete?.(base64Data, cleanName);
                             timeoutRef.current = null;
                         }, REDIRECT_DELAY_MS);
                         return 100;
@@ -122,7 +129,7 @@ const Upload = ({ onComplete }: UploadProps) => {
                                 "Click to upload or just drag and drop"
                             ): ("Sign in or sign up with Puter to upload")}
                         </p>
-                        <p className="help">Maximum file size 50 MB.</p>
+                        <p className="help">Maximum file size 20 MB.</p>
                     </div>
                 </div>
             ) : (

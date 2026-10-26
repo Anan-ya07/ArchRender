@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Puter Gemini 2.5 Flash Test</title>
+  <script src="https://js.puter.com/v2/"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 2rem;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #1e293b;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid #334155;
+    }
+    button {
+      background: #6366f1;
+      color: white;
+      border: none;
+      padding: 0.75rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-right: 0.5rem;
+      margin-bottom: 0.5rem;
+      transition: background 0.2s;
+    }
+    button:hover { background: #4f46e5; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .status {
+      padding: 0.75rem;
+      border-radius: 8px;
+      margin-top: 1rem;
+      font-family: monospace;
+      font-size: 0.9rem;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    .info { background: #1e3a5f; color: #93c5fd; }
+    .success { background: #064e3b; color: #6ee7b7; }
+    .error { background: #7f1d1d; color: #fca5a5; }
+    img {
+      max-width: 100%;
+      border-radius: 8px;
+      margin-top: 1rem;
+      border: 1px solid #475569;
+    }
+  </style>
+</head>
+<body>
+  <h1>🧪 Puter Gemini 2.5 Flash Quick Test</h1>
+  <p>Test if Google Gemini 2.5 Flash is actively responding on your Puter account.</p>
+
+  <div class="card">
+    <h3>1. Puter Authentication Status</h3>
+    <div id="authStatus" class="status info">Checking authentication...</div>
+    <div style="margin-top: 1rem;">
+      <button id="signInBtn" onclick="handleSignIn()">Sign In with Puter</button>
+      <button id="signOutBtn" onclick="handleSignOut()" style="background: #475569;">Sign Out</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>2. Run Quick AI Generation</h3>
+    <button id="testProBtn" style="background: #10b981;" onclick="testModel('gemini-3-pro-image-preview', 'Gemini 3 Pro (Active)')">
+      ✨ Test Gemini 3 Pro (Verified Working)
+    </button>
+    <button id="testFlashBtn" onclick="testModel('gemini-2.5-flash-image', 'Gemini 2.5 Flash Image')">
+      ⚡ Test Gemini 2.5 Flash Image
+    </button>
+    <button id="testFlash31Btn" onclick="testModel('gemini-3.1-flash-image-preview', 'Gemini 3.1 Flash Image')">
+      🚀 Test Gemini 3.1 Flash Image
+    </button>
+
+    <div id="resultStatus" class="status info" style="display: none;"></div>
+    <div id="imageContainer"></div>
+  </div>
+
+  <script>
+    async function updateAuth() {
+      const isSignedIn = puter.auth.isSignedIn();
+      const statusEl = document.getElementById("authStatus");
+      if (isSignedIn) {
+        try {
+          const user = await puter.auth.getUser();
+          statusEl.className = "status success";
+          statusEl.textContent = ` Signed in as: ${user.username} (${user.email || 'No email'})`;
+        } catch {
+          statusEl.className = "status success";
+          statusEl.textContent = " Signed in to Puter";
+        }
+      } else {
+        statusEl.className = "status error";
+        statusEl.textContent = "⚠️ Not signed in. Click 'Sign In with Puter' above to enable AI testing.";
+      }
+    }
+
+    async function handleSignIn() {
+      try {
+        await puter.auth.signIn();
+        await updateAuth();
+      } catch (err) {
+        alert("Sign in failed or was cancelled: " + err);
+      }
+    }
+
+    async function handleSignOut() {
+      puter.auth.signOut();
+      await updateAuth();
+    }
+
+    async function testModel(modelId, label) {
+      const statusEl = document.getElementById("resultStatus");
+      const imgContainer = document.getElementById("imageContainer");
+      const flashBtn = document.getElementById("testFlashBtn");
+      const proBtn = document.getElementById("testProBtn");
+
+      statusEl.style.display = "block";
+      statusEl.className = "status info";
+      statusEl.textContent = `⏳ Sending test request to ${label} (${modelId})...\nPrompt: "a minimalist modern wooden chair, studio lighting"`;
+      imgContainer.innerHTML = "";
+      flashBtn.disabled = true;
+      proBtn.disabled = true;
+
+      const startTime = performance.now();
+
+      try {
+        const response = await puter.ai.txt2img("a minimalist modern wooden chair, studio lighting", {
+          provider: "gemini",
+          model: modelId,
+          ratio: { w: 512, h: 512 }
+        });
+
+        const elapsed = ((performance.now() - startTime) / 1000).toFixed(2);
+        statusEl.className = "status success";
+        statusEl.textContent = `✅ Success! Received generated image from ${label} in ${elapsed}s.`;
+
+        if (response instanceof HTMLImageElement) {
+          imgContainer.appendChild(response);
+        } else if (response && response.src) {
+          const img = document.createElement("img");
+          img.src = response.src;
+          imgContainer.appendChild(img);
+        } else if (typeof response === "string") {
+          const img = document.createElement("img");
+          img.src = response;
+          imgContainer.appendChild(img);
+        }
+      } catch (err) {
+        const elapsed = ((performance.now() - startTime) / 1000).toFixed(2);
+        statusEl.className = "status error";
+        statusEl.textContent = `❌ Error from ${label} (${elapsed}s):\n${err.message || JSON.stringify(err)}`;
+      } finally {
+        flashBtn.disabled = false;
+        proBtn.disabled = false;
+      }
+    }
+
+    window.addEventListener("load", updateAuth);
+  </script>
+</body>
+</html>

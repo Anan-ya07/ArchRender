@@ -1,4 +1,4 @@
-import puter from "@heyputer/puter.js";
+import { getPuter } from "./getPuter";
 import {
     createHostingSlug,
     fetchBlobFromUrl, getHostedUrl,
@@ -9,6 +9,9 @@ import {
 } from "./utils";
 
 export const getOrCreateHostingConfig = async (): Promise<HostingConfig | null> => {
+    const puter = await getPuter();
+    if (!puter) return null;
+
     const existing = (await puter.kv.get(HOSTING_CONFIG_KEY)) as HostingConfig | null;
 
     if(existing?.subdomain) return { subdomain: existing.subdomain };
@@ -32,6 +35,9 @@ export const getOrCreateHostingConfig = async (): Promise<HostingConfig | null> 
 export const uploadImageToHosting = async ({ hosting, url, projectId, label }: StoreHostedImageParams): Promise<HostedAsset | null> => {
     if(!hosting || !url) return null;
     if(isHostedUrl(url)) return { url };
+
+    const puter = await getPuter();
+    if (!puter) return null;
 
     try {
         const resolved = label === "rendered"

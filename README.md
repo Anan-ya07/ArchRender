@@ -117,9 +117,10 @@ npm install
 
 **Set Up Environment Variables**
 
-Create a new file named `.env` in the root of your project and add the following content:
+Create a new file named `.env` in the root of your project (or copy from `.env.example`) and add the following content:
 
 ```env
+MESHY_API_KEY=""
 VITE_PUTER_WORKER_URL=""
 ```
 
