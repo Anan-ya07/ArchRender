@@ -1,14 +1,14 @@
 ================================================================================
-                    ROOMIFY - PROJECT SUMMARY & PRESENTATION GUIDE
+                    ArchRender - PROJECT SUMMARY & PRESENTATION GUIDE
 ================================================================================
-Project Name: Roomify (Architectural AI Visualization SaaS)
+Project Name: ArchRender (Architectural AI Visualization SaaS)
 Target Audience: Beginners, Students, Presenters & Stakeholders
 File Created: Comprehensive Overview, Tech Stack, Flow, Frontend, Backend & Presentation Script
 
 --------------------------------------------------------------------------------
-1. EXECUTIVE SUMMARY (WHAT IS ROOMIFY?)
+1. EXECUTIVE SUMMARY (WHAT IS ArchRender?)
 --------------------------------------------------------------------------------
-Roomify is a modern, AI-powered Web Application (SaaS) that transforms 2D floor
+ArchRender is a modern, AI-powered Web Application (SaaS) that transforms 2D floor
 plans, blueprints, and hand-drawn room sketches into photorealistic 3D interior
 renders and interactive 3D models.
 
@@ -18,7 +18,7 @@ Blender) takes hours or days and requires expensive hardware and deep technical
 skills. 2D blueprints are hard for ordinary clients and home buyers to visualize.
 
 The Solution:
-Roomify automates the rendering process into just a few seconds. A user simply 
+ArchRender automates the rendering process into just a few seconds. A user simply 
 uploads a 2D floor plan picture, and AI turns it into:
   1. A photorealistic 2D-to-3D interior image.
   2. An interactive, rotatable 3D model canvas in the browser.
@@ -70,10 +70,10 @@ D. ARTIFICIAL INTELLIGENCE ENGINES
 When presenting this project as an AI/ML project, here is how you explain why
 it belongs to the fields of **Generative AI** and **Deep Learning**:
 
-1. GENERATIVE AI (GenAI) CONCEPTS IN ROOMIFY:
+1. GENERATIVE AI (GenAI) CONCEPTS IN ArchRender:
    - What is Generative AI? Generative AI refers to algorithms that create NEW content 
      (images, text, audio, or 3D models) rather than just classifying existing data.
-   - Multimodal Image-to-Image Generation: Roomify doesn't just crop or edit your photo; 
+   - Multimodal Image-to-Image Generation: ArchRender doesn't just crop or edit your photo; 
      it uses Google Gemini (a multimodal Large Language/Vision Model) to synthesize 
      brand-new high-resolution photorealistic pixels representing materials, furniture, 
      shadows, and realistic indoor lighting conditioned on your 2D sketch input.
@@ -82,7 +82,7 @@ it belongs to the fields of **Generative AI** and **Deep Learning**:
      to convert 2D pixel grids into complete 3D digital geometries (.glb mesh files with 
      polygon vertices, normal maps, and PBR textures).
 
-2. DEEP LEARNING CONCEPTS IN ROOMIFY:
+2. DEEP LEARNING CONCEPTS IN ArchRender:
    - Deep Neural Network Architectures: Both Gemini and Meshy are powered by 
      deep multi-layer neural networks (specifically Transformers and Vision Transformers/ViTs).
    - Computer Vision & Feature Extraction: The underlying deep learning networks perform 
@@ -100,7 +100,7 @@ it belongs to the fields of **Generative AI** and **Deep Learning**:
 
 +------------------------------------------------------------------------------+
 | STEP 1: USER AUTHENTICATION                                                  |
-| User visits Roomify homepage -> Logs in with 1-click via Puter Cloud Auth.   |
+| User visits ArchRender homepage -> Logs in with 1-click via Puter Cloud Auth.   |
 +------------------------------------------------------------------------------+
                                       |
                                       v
@@ -167,7 +167,7 @@ The codebase follows a clean full-stack component structure under /app and /comp
 5. BACKEND & DATABASE ARCHITECTURE
 --------------------------------------------------------------------------------
 Instead of relying on heavy traditional servers (like Express or Django) and complex 
-relational databases (like PostgreSQL), Roomify uses a modern Serverless Architecture:
+relational databases (like PostgreSQL), ArchRender uses a modern Serverless Architecture:
 
 1. Serverless Worker (lib/puter.worker.js):
    Runs on Puter Cloud edge runtime. Handles secure REST API requests:
@@ -177,7 +177,7 @@ relational databases (like PostgreSQL), Roomify uses a modern Serverless Archite
    - POST /api/projects/delete -> Removes project key from storage.
 
 2. Cloud Key-Value (KV) Storage:
-   Projects are stored using key-value pairs (key format: "roomify_project_<ID>").
+   Projects are stored using key-value pairs (key format: "ArchRender_project_<ID>").
    Contains project metadata: source image URL, rendered image URL, 3D model URL,
    timestamp, owner ID, and public/private status.
 
@@ -192,20 +192,20 @@ relational databases (like PostgreSQL), Roomify uses a modern Serverless Archite
 Here is a ready-to-use 2-3 minute presentation script you can speak directly from:
 
 [SLIDE 1: INTRODUCTION]
-"Good morning/afternoon everyone! Today I am excited to present Roomify — an 
+"Good morning/afternoon everyone! Today I am excited to present ArchRender — an 
 AI-powered Architectural Visualization Platform. 
-In simple terms, Roomify takes flat 2D floor plans or hand-drawn architectural 
+In simple terms, ArchRender takes flat 2D floor plans or hand-drawn architectural 
 sketches and instantly converts them into realistic 3D room designs."
 
 [SLIDE 2: THE PROBLEM & SOLUTION]
 "Currently, architects and interior designers spend hours—sometimes days—creating 
 3D visual renders for their clients using complex software like AutoCAD or Blender. 
-Roomify solves this problem by bringing generative AI directly into the browser. 
+ArchRender solves this problem by bringing generative AI directly into the browser. 
 With one click, users can transform 2D blueprints into high-definition photorealistic 
 visualizations and interactive 3D models in seconds."
 
 [SLIDE 3: TECH STACK OVERVIEW]
-"Under the hood, Roomify is built with a modern full-stack web architecture:
+"Under the hood, ArchRender is built with a modern full-stack web architecture:
 - For the Frontend, we use React 19 with React Router 7 and TypeScript, styled with 
   TailwindCSS for a sleek dark-mode UI.
 - For 3D Graphics, we use Three.js to render interactive 3D models right in the browser.
@@ -234,15 +234,15 @@ to synthesize complete 3D digital geometries from 2D images."
 6. Finally, all projects are saved to cloud storage and can be shared to the global community feed."
 
 [SLIDE 5: CONCLUSION & IMPACT]
-"In conclusion, Roomify makes architectural visualization instant, affordable, and 
+"In conclusion, ArchRender makes architectural visualization instant, affordable, and 
 accessible to anyone. Thank you, and I would love to take any questions!"
 
 
 --------------------------------------------------------------------------------
 7. POTENTIAL QUESTIONS & ANSWERS (Q&A PREPARATION)
 --------------------------------------------------------------------------------
-Q1: How does Roomify generate photorealistic images from sketches?
-A1: Roomify uses Google Gemini's multimodal vision capabilities (gemini-2.5-flash-image-preview)
+Q1: How does ArchRender generate photorealistic images from sketches?
+A1: ArchRender uses Google Gemini's multimodal vision capabilities (gemini-2.5-flash-image-preview)
     via Puter AI. It analyzes room boundaries, walls, and layout, combining it with 
     curated prompt engineering to produce photorealistic lighting and textures.
 
@@ -255,7 +255,7 @@ Q3: Where is project data stored?
 A3: Data is stored serverlessly in Puter's Key-Value (KV) database and cloud hosting filesystem. 
     There is no need to maintain a traditional database server like MySQL or PostgreSQL.
 
-Q4: How is Roomify categorized as a Generative AI & Deep Learning project?
+Q4: How is ArchRender categorized as a Generative AI & Deep Learning project?
 A4: 1. Generative AI: The system generates brand-new content (both 2D photorealistic interior 
        renders and 3D GLB mesh geometries) rather than simple image filtering.
     2. Deep Learning: The underlying engines (Gemini and Meshy) rely on deep neural networks 
